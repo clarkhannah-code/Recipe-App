@@ -477,6 +477,13 @@
     cursor: grab;
   }
   .meal.is-dragging { opacity: .4; }
+  .meal.is-idea {
+    background: color-mix(in srgb, var(--turmeric) 13%, transparent);
+    border-color: color-mix(in srgb, var(--turmeric) 34%, transparent);
+  }
+  .meal.is-idea .flag { background: color-mix(in srgb, var(--turmeric) 20%, transparent); color: var(--turmeric); }
+  .pill.is-idea::before { background: var(--turmeric); }
+  .pill.is-idea:hover { border-color: var(--turmeric); color: var(--turmeric); }
   .meal-top { display: flex; align-items: flex-start; gap: 3px; }
   .meal-top .meal-title { flex: 1; min-width: 0; }
   .meal-top .icon-btn { width: 17px; height: 17px; font-size: 13px; margin-top: -1px; }
@@ -741,6 +748,169 @@
 
   .picker-list { display: flex; flex-direction: column; gap: 5px; max-height: 54vh; overflow-y: auto; }
 
+  /* ---------- inspiration ---------- */
+  .intake {
+    border: 1px dashed var(--line);
+    border-radius: var(--r-lg);
+    background: color-mix(in srgb, var(--surface) 55%, transparent);
+    padding: 14px 16px;
+    margin-bottom: 18px;
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    transition: border-color .15s, background .15s;
+  }
+  .intake.is-over { border-color: var(--turmeric); border-style: solid; background: color-mix(in srgb, var(--turmeric) 10%, transparent); }
+  .intake .lead { font-size: 13.5px; color: var(--ink-soft); flex: 1 1 260px; }
+  .intake .lead b { color: var(--ink); font-weight: 600; }
+  .intake kbd {
+    font-family: var(--mono); font-size: 11px;
+    border: 1px solid var(--line); border-bottom-width: 2px;
+    border-radius: 5px; padding: 1px 5px; background: var(--surface);
+  }
+
+  .grid-ideas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(232px, 1fr));
+    gap: 18px;
+  }
+
+  .idea-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    text-align: left;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    transition: transform .16s ease, box-shadow .16s ease, border-color .16s;
+  }
+  .idea-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: var(--turmeric); }
+  .shot {
+    aspect-ratio: 4 / 3;
+    background-size: cover;
+    background-position: top center;
+    border-bottom: 1px solid var(--line-soft);
+    position: relative;
+    background-color: var(--surface-2);
+  }
+  /* Ruled paper: the rules line up with the note's baselines. */
+  .shot.is-note {
+    background-image: repeating-linear-gradient(var(--surface) 0 25px, var(--line-soft) 25px 26px);
+    background-position: 0 14px;
+    display: block; padding: 14px 15px;
+    /* Hug the note instead of holding a 4:3 box of empty rules. */
+    aspect-ratio: auto;
+    min-height: 116px;
+  }
+  .shot.is-note span {
+    font-family: var(--display); font-size: 14px; line-height: 26px;
+    color: var(--ink-soft);
+    display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .shot .count {
+    position: absolute; right: 8px; bottom: 8px;
+    font-family: var(--mono); font-size: 10.5px;
+    background: color-mix(in srgb, var(--ink) 72%, transparent);
+    color: var(--paper); padding: 2px 7px; border-radius: 999px;
+    backdrop-filter: blur(4px);
+  }
+  .idea-card .card-body .ttl { font-family: var(--display); font-weight: 600; font-size: 16px; line-height: 1.25; }
+  .idea-card .note {
+    font-size: 12.5px; color: var(--ink-soft); line-height: 1.45;
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  }
+  .tag.idea { color: var(--turmeric); background: color-mix(in srgb, var(--turmeric) 14%, transparent); }
+
+  .shots { display: flex; gap: 8px; flex-wrap: wrap; }
+  .shots .s {
+    width: 92px; height: 92px; border-radius: var(--r);
+    background-size: cover; background-position: top center;
+    border: 1px solid var(--line); position: relative;
+    padding: 0; background-color: var(--surface-2);
+  }
+  .shots .s .icon-btn {
+    position: absolute; top: 2px; right: 2px;
+    background: color-mix(in srgb, var(--ink) 68%, transparent);
+    color: var(--paper); width: 20px; height: 20px; font-size: 13px;
+  }
+  .shots .s .icon-btn:hover { background: var(--chili); color: #fff; }
+
+  .full-shot {
+    width: 100%; border-radius: var(--r);
+    border: 1px solid var(--line-soft);
+    display: block; cursor: zoom-in;
+  }
+  .note-body { white-space: pre-wrap; font-size: 14.5px; line-height: 1.6; }
+  .src-link { font-family: var(--mono); font-size: 12px; word-break: break-all; color: var(--plum); }
+
+  .lightbox {
+    position: fixed; inset: 0; z-index: 80;
+    background: color-mix(in srgb, #000 84%, transparent);
+    display: grid; place-items: center; padding: 20px;
+    cursor: zoom-out;
+    overflow: auto;
+  }
+  .lightbox[hidden] { display: none; }
+  .lightbox img { max-width: 100%; border-radius: var(--r); box-shadow: var(--shadow-lg); }
+
+  /* ---------- kitchen ---------- */
+  .cupboards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .cupboard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    overflow: hidden;
+  }
+  .cupboard-head {
+    display: flex; align-items: baseline; gap: 8px;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    background: color-mix(in srgb, var(--surface-2) 55%, transparent);
+  }
+  .cupboard-head h2 { font-size: 16px; }
+  .cupboard-head .n { font-family: var(--mono); font-size: 11px; color: var(--ink-faint); margin-left: auto; }
+  .cupboard-head::before {
+    content: ""; width: 8px; height: 8px; border-radius: 2px; flex: none;
+    background: var(--plum);
+    transform: translateY(-1px);
+  }
+  .cupboard[data-loc="freezer"] .cupboard-head::before { background: #4C8FB5; }
+  .cupboard[data-loc="pantry"] .cupboard-head::before { background: var(--turmeric); }
+
+  .inv {
+    display: flex; align-items: center; gap: 9px;
+    padding: 8px 14px;
+    border-bottom: 1px dashed var(--line-soft);
+    width: 100%; text-align: left; background: none; border-left: 0; border-right: 0; border-top: 0;
+  }
+  .inv:hover { background: var(--surface-2); }
+  .inv .nm { flex: 1; min-width: 0; font-size: 13.5px; overflow-wrap: anywhere; }
+  .inv .q {
+    font-family: var(--mono); font-size: 12px; color: var(--ink-soft);
+    font-variant-numeric: tabular-nums; flex: none;
+  }
+  .flag {
+    font-family: var(--mono); font-size: 10px; letter-spacing: .04em;
+    padding: 2px 7px; border-radius: 999px; flex: none;
+    background: var(--surface-2); color: var(--ink-faint);
+  }
+  .flag.warn { background: color-mix(in srgb, var(--turmeric) 18%, transparent); color: var(--turmeric); }
+  .flag.past { background: color-mix(in srgb, var(--chili) 14%, transparent); color: var(--chili); }
+  .flag.have { background: color-mix(in srgb, var(--basil) 15%, transparent); color: var(--basil); }
+
+  .inv-add {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    padding: 10px 12px;
+    background: color-mix(in srgb, var(--surface-2) 45%, transparent);
+    border-top: 1px solid var(--line);
+  }
+  .inv-add .n { flex: 1 1 100%; min-width: 0; }
+  .inv-add .q { width: 56px; flex: none; }
+  .inv-add .u { width: 88px; flex: none; }
+  .inv-add .btn { margin-left: auto; }
+
+  .item .flag { margin-left: 4px; }
+
   /* toast */
   .toast {
     position: fixed; left: 50%; bottom: 26px; z-index: 90;
@@ -769,6 +939,7 @@
     .drawer, .gen-panel { position: static; }
     .drawer-list { max-height: 210px; }
     .board { min-width: 660px; }
+    .cupboards { grid-template-columns: minmax(0, 1fr); }
   }
 
   @media (max-width: 620px) {
@@ -786,6 +957,9 @@
     .add-row .q, .add-row .u { width: calc(50% - 4px); }
     .item .qty { min-width: 62px; }
     .search-wrap { max-width: none; }
+    .tab { padding: 7px 8px; font-size: 12.5px; }
+    .tab b { display: none; }
+    .shots .s { width: 78px; height: 78px; }
   }
 </style>
 
@@ -793,9 +967,11 @@
   <div class="bar-inner">
     <div class="wordmark">Mise<i>.</i><small>kitchen planner</small></div>
     <nav class="tabs" role="tablist" aria-label="Sections">
+      <button class="tab" role="tab" data-view="ideas" aria-selected="false">Ideas <b id="c-ideas">0</b></button>
       <button class="tab" role="tab" data-view="recipes" aria-selected="true">Recipes <b id="c-recipes">0</b></button>
       <button class="tab" role="tab" data-view="plan" aria-selected="false">Week <b id="c-plan">0</b></button>
-      <button class="tab" role="tab" data-view="list" aria-selected="false">Shopping <b id="c-list">0</b></button>
+      <button class="tab" role="tab" data-view="list" aria-selected="false">Shop <b id="c-list">0</b></button>
+      <button class="tab" role="tab" data-view="kitchen" aria-selected="false">Kitchen <b id="c-kitchen">0</b></button>
     </nav>
     <div class="bar-actions">
       <button class="btn btn-primary" id="btn-new">New recipe</button>
@@ -804,6 +980,33 @@
 </header>
 
 <main>
+  <!-- ============ IDEAS ============ -->
+  <section class="view" id="view-ideas" aria-label="Inspiration">
+    <div class="view-head">
+      <div>
+        <h1>Inspiration</h1>
+        <p class="sub" id="ideas-sub">Screenshots and notes, before they're recipes.</p>
+      </div>
+    </div>
+
+    <div class="intake" id="intake">
+      <p class="lead"><b>Drop a screenshot here</b>, press <kbd>⌘V</kbd> to paste one, or add a note you typed on your phone.</p>
+      <input type="file" id="intake-file" accept="image/*" multiple class="sr">
+      <button class="btn" id="intake-pick">Add screenshots</button>
+      <button class="btn" id="intake-note">Write a note</button>
+    </div>
+
+    <div class="filters">
+      <div class="search-wrap">
+        <label class="sr" for="iq">Search inspiration</label>
+        <input class="field" id="iq" type="search" placeholder="Search notes and titles…" autocomplete="off">
+      </div>
+      <div class="chips" id="idea-chips"></div>
+    </div>
+
+    <div id="ideas-out"></div>
+  </section>
+
   <!-- ============ RECIPES ============ -->
   <section class="view is-on" id="view-recipes" aria-label="Recipes">
     <div class="view-head">
@@ -887,6 +1090,19 @@
       </aside>
     </div>
   </section>
+
+  <!-- ============ KITCHEN ============ -->
+  <section class="view" id="view-kitchen" aria-label="Kitchen inventory">
+    <div class="view-head">
+      <div>
+        <h1>Kitchen</h1>
+        <p class="sub">What's in the fridge, freezer and pantry right now.</p>
+      </div>
+    </div>
+
+    <div class="stats" id="kitchen-stats"></div>
+    <div class="cupboards" id="kitchen-out"></div>
+  </section>
 </main>
 
 <footer>
@@ -899,6 +1115,8 @@
 <div class="overlay" id="overlay" hidden>
   <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
 </div>
+
+<div class="lightbox" id="lightbox" hidden></div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -917,10 +1135,31 @@
       var raw = localStorage.getItem(KEY);
       if (raw) {
         var parsed = JSON.parse(raw);
-        if (parsed && Array.isArray(parsed.recipes)) return parsed;
+        if (parsed && Array.isArray(parsed.recipes)) return migrate(parsed);
       }
     } catch (e) { /* corrupt or unavailable — fall through to seed */ }
     return seed();
+  }
+
+  /* Older saves predate ideas, inventory, and typed plan entries. */
+  function migrate(db) {
+    db.recipes = db.recipes || [];
+    db.ideas = db.ideas || [];
+    db.plan = db.plan || [];
+    db.list = db.list || [];
+    db.inventory = db.inventory || [];
+
+    db.plan.forEach(function (e) {
+      if (!e.refId) e.refId = e.recipeId;
+      if (!e.kind) e.kind = "recipe";
+      delete e.recipeId;
+    });
+    db.ideas.forEach(function (i) {
+      i.images = i.images || [];
+      i.jots = i.jots || [];
+      i.tags = i.tags || [];
+    });
+    return db;
   }
 
   function save() {
@@ -929,6 +1168,122 @@
     } catch (e) {
       toast("Couldn't save — this browser's storage is full. Try a smaller photo.");
     }
+  }
+
+  /* =========================================================
+     image store
+
+     Screenshots are far too big for localStorage's ~5MB, so pixels live
+     in IndexedDB keyed by id and the documents only hold "img:<key>"
+     references. Everything is pulled into memory once at boot so
+     rendering stays synchronous. If IndexedDB is unavailable the store
+     falls back to the main document, which works but fills up fast.
+     ========================================================= */
+  var IMG = (function () {
+    var cache = {};
+    var haveIDB = false;
+    var dbP = null;
+
+    function open() {
+      if (dbP) return dbP;
+      dbP = new Promise(function (res, rej) {
+        var rq;
+        try { rq = indexedDB.open("mise-images", 1); }
+        catch (e) { rej(e); return; }
+        rq.onupgradeneeded = function () {
+          if (!rq.result.objectStoreNames.contains("img")) rq.result.createObjectStore("img");
+        };
+        rq.onsuccess = function () { res(rq.result); };
+        rq.onerror = function () { rej(rq.error || new Error("indexeddb")); };
+        rq.onblocked = function () { rej(new Error("blocked")); };
+      });
+      return dbP;
+    }
+
+    function write(mode, fn) {
+      return open().then(function (db) {
+        return new Promise(function (res, rej) {
+          var t = db.transaction("img", mode);
+          fn(t.objectStore("img"));
+          t.oncomplete = function () { res(true); };
+          t.onerror = function () { rej(t.error); };
+          t.onabort = function () { rej(t.error || new Error("abort")); };
+        });
+      });
+    }
+
+    return {
+      ready: function () {
+        return open().then(function (db) {
+          return new Promise(function (res, rej) {
+            var t = db.transaction("img", "readonly");
+            var st = t.objectStore("img");
+            var ks = st.getAllKeys();
+            var vs = st.getAll();
+            t.oncomplete = function () {
+              (ks.result || []).forEach(function (k, i) { cache[k] = vs.result[i]; });
+              haveIDB = true;
+              res(true);
+            };
+            t.onerror = function () { rej(t.error); };
+          });
+        }).catch(function () {
+          haveIDB = false;
+          cache = (DB && DB.blobs) || {};
+          return false;
+        });
+      },
+      durable: function () { return haveIDB; },
+      put: function (key, rec) {
+        cache[key] = rec;
+        if (!haveIDB) {
+          DB.blobs = DB.blobs || {};
+          DB.blobs[key] = rec;
+          save();
+          return Promise.resolve(false);
+        }
+        return write("readwrite", function (st) { st.put(rec, key); });
+      },
+      del: function (key) {
+        delete cache[key];
+        if (!haveIDB) {
+          if (DB.blobs) delete DB.blobs[key];
+          return Promise.resolve(false);
+        }
+        return write("readwrite", function (st) { st.delete(key); }).catch(function () { return false; });
+      },
+      thumb: function (key) { var r = cache[key]; return r ? (r.thumb || r.full) : ""; },
+      full: function (key) { var r = cache[key]; return r ? (r.full || r.thumb) : ""; },
+      keys: function () { return Object.keys(cache); },
+      dump: function () { return cache; },
+      bytes: function () {
+        var n = 0;
+        Object.keys(cache).forEach(function (k) {
+          var r = cache[k] || {};
+          n += (r.full || "").length + (r.thumb || "").length;
+        });
+        return n;
+      }
+    };
+  })();
+
+  /* Refs are "img:<key>"; anything else is a legacy inline data URI. */
+  function imgURL(ref, size) {
+    if (!ref) return "";
+    if (ref.indexOf("img:") === 0) {
+      var k = ref.slice(4);
+      return size === "full" ? IMG.full(k) : IMG.thumb(k);
+    }
+    return ref;
+  }
+
+  /* Drop stored pixels nothing points at any more. */
+  function gcImages() {
+    var used = {};
+    function mark(ref) { if (ref && ref.indexOf("img:") === 0) used[ref.slice(4)] = true; }
+    DB.ideas.forEach(function (i) { (i.images || []).forEach(mark); });
+    DB.recipes.forEach(function (r) { mark(r.photo); });
+    IMG.keys().forEach(function (k) { if (!used[k]) IMG.del(k); });
   }
 
   /* =========================================================
@@ -1015,8 +1370,9 @@
     ["#B07226", "#5A3210"], ["#245B57", "#0F312E"], ["#8A3B2C", "#411611"]
   ];
 
-  function thumbStyle(r) {
-    if (r.photo) return "background-image:url('" + r.photo + "')";
+  function thumbStyle(r, size) {
+    var url = imgURL(r.photo, size);
+    if (url) return "background-image:url('" + url + "')";
     var d = DUOTONES[hash(r.title) % DUOTONES.length];
     return "background-image:repeating-linear-gradient(115deg, rgba(255,255,255,.055) 0 9px, transparent 9px 22px)," +
            "linear-gradient(150deg, " + d[0] + ", " + d[1] + ")";
@@ -1030,6 +1386,98 @@
   function byId(id) {
     for (var i = 0; i < DB.recipes.length; i++) if (DB.recipes[i].id === id) return DB.recipes[i];
     return null;
+  }
+
+  function ideaById(id) {
+    for (var i = 0; i < DB.ideas.length; i++) if (DB.ideas[i].id === id) return DB.ideas[i];
+    return null;
+  }
+
+  /* A planned meal points at either a recipe or an idea. */
+  function planRef(e) {
+    return e.kind === "idea" ? ideaById(e.refId) : byId(e.refId);
+  }
+
+  function planIngredients(e) {
+    var ref = planRef(e);
+    if (!ref) return { list: [], scale: 1, title: "" };
+    if (e.kind === "idea") {
+      /* Ideas have no serving count to scale against — jots go in as written. */
+      return { list: ref.jots || [], scale: 1, title: ref.title };
+    }
+    var base = ref.servings || 1;
+    return { list: ref.ingredients || [], scale: (e.servings || base) / base, title: ref.title };
+  }
+
+  /* =========================================================
+     kitchen inventory
+     ========================================================= */
+  var LOCS = ["fridge", "freezer", "pantry"];
+
+  function invFind(name) {
+    var n = normName(name);
+    for (var i = 0; i < DB.inventory.length; i++) {
+      if (normName(DB.inventory[i].name) === n) return DB.inventory[i];
+    }
+    return null;
+  }
+
+  function daysUntil(d) {
+    return Math.round((parseISO(d) - parseISO(today())) / 86400000);
+  }
+
+  function expiryFlag(useBy) {
+    if (!useBy) return "";
+    var d = daysUntil(useBy);
+    if (d < 0) return '<span class="flag past">' + (d === -1 ? "1 day over" : (-d) + " days over") + "</span>";
+    if (d === 0) return '<span class="flag warn">use today</span>';
+    if (d <= 3) return '<span class="flag warn">' + d + (d === 1 ? " day left" : " days left") + "</span>";
+    return '<span class="flag">' + esc(prettyDate(useBy)) + "</span>";
+  }
+
+  function expiringSoon() {
+    return DB.inventory.filter(function (i) { return i.useBy && daysUntil(i.useBy) <= 3; }).length;
+  }
+
+  /* Rough first guess when moving bought items into the kitchen. */
+  var PANTRY_WORDS = ["oil", "vinegar", "sauce", "rice", "pasta", "noodle", "flour", "sugar", "salt",
+    "pepper", "paprika", "cumin", "spice", "powder", "dried", "ground", "can", "tin", "stock", "seed",
+    "syrup", "extract", "oats", "bean", "chickpea", "lentil", "tomato paste", "honey", "miso", "soy"];
+  var FREEZER_WORDS = ["frozen", "ice", "peas"];
+  var FRIDGE_WORDS = ["milk", "cheese", "yogurt", "yoghurt", "butter", "egg", "cream", "salmon",
+    "chicken", "beef", "pork", "fish", "spinach", "lettuce", "kale", "parsley", "coriander", "mint",
+    "basil", "mushroom", "broccoli", "berry", "berries", "feta", "parmesan", "spring onion", "celery",
+    "carrot", "tofu", "bacon", "ham"];
+
+  function guessLoc(name) {
+    var n = normName(name);
+    function hit(words) {
+      return words.some(function (w) { return n.indexOf(w) !== -1; });
+    }
+    if (hit(FREEZER_WORDS)) return "freezer";
+    if (hit(PANTRY_WORDS)) return "pantry";
+    if (hit(FRIDGE_WORDS)) return "fridge";
+    return "pantry";
+  }
+
+  function addToInventory(name, qty, unit, loc, useBy) {
+    var n = normName(name);
+    var hit = null;
+    DB.inventory.forEach(function (i) {
+      if (normName(i.name) === n && (i.unit || "") === (unit || "") && i.loc === loc) hit = i;
+    });
+    if (hit) {
+      if (typeof qty === "number" && isFinite(qty)) hit.qty = (hit.qty || 0) + qty;
+      if (useBy) hit.useBy = useBy;
+      return hit;
+    }
+    var row = {
+      id: uid(), name: String(name).trim(),
+      qty: (typeof qty === "number" && isFinite(qty)) ? qty : null,
+      unit: unit || "", loc: loc, useBy: useBy || null, added: Date.now()
+    };
+    DB.inventory.push(row);
+    return row;
   }
 
   var toastTimer = null;
@@ -1153,10 +1601,70 @@
       { d: 5, slot: "breakfast", t: "Shakshuka" },
       { d: 5, slot: "dinner", t: "Miso Mushroom Udon" }
     ].map(function (p) {
-      return { id: uid(), recipeId: idx[p.t], date: addDays(mon, p.d), slot: p.slot, servings: null };
+      return { id: uid(), kind: "recipe", refId: idx[p.t], date: addDays(mon, p.d), slot: p.slot, servings: null };
     });
 
-    return { recipes: recipes, plan: plan, list: [], listRange: null };
+    var ideas = [
+      {
+        id: uid(),
+        title: "Braised white beans with greens",
+        note: "NYT food section — beans simmered with garlic confit and a whole bunch of kale, "
+            + "finished with lemon zest and parmesan. Looked like a 30-minute dinner.\n\n"
+            + "Screenshot is on my phone. Worth trying on a Tuesday.",
+        link: "",
+        tags: ["vegetarian", "weeknight"],
+        images: [],
+        jots: [
+          { name: "cannellini beans", qty: 2, unit: "can" },
+          { name: "kale", qty: 1, unit: "bunch" },
+          { name: "parmesan", qty: 60, unit: "g" },
+          { name: "lemon", qty: 1, unit: "" }
+        ],
+        created: Date.now()
+      },
+      {
+        id: uid(),
+        title: "Crispy rice salad",
+        note: "Phone note from dinner out: fried rice balls broken up over herbs, "
+            + "lots of mint and coriander, lime, peanuts, something fermented in the dressing.\n\n"
+            + "Ask about the dressing next time.",
+        link: "",
+        tags: ["side", "try-soon"],
+        images: [],
+        jots: [
+          { name: "jasmine rice", qty: 300, unit: "g" },
+          { name: "peanuts", qty: 100, unit: "g" },
+          { name: "lime", qty: 3, unit: "" }
+        ],
+        created: Date.now()
+      }
+    ];
+
+    function I(name, qty, unit, loc, useByDays) {
+      return {
+        id: uid(), name: name, qty: qty, unit: unit, loc: loc,
+        useBy: useByDays == null ? null : addDays(today(), useByDays),
+        added: Date.now()
+      };
+    }
+
+    var inventory = [
+      I("eggs", 6, "", "fridge", 9),
+      I("whole milk", 1, "l", "fridge", 3),
+      I("greek yogurt", 500, "g", "fridge", 6),
+      I("parmesan", 200, "g", "fridge", 30),
+      I("spinach", 200, "g", "fridge", 1),
+      I("garlic", 1, "bunch", "pantry", null),
+      I("olive oil", 750, "ml", "pantry", null),
+      I("chopped tomatoes", 4, "can", "pantry", null),
+      I("basmati rice", 1, "kg", "pantry", null),
+      I("chickpeas", 3, "can", "pantry", null),
+      I("smoked paprika", 1, "", "pantry", null),
+      I("peas", 500, "g", "freezer", null),
+      I("salmon fillets", 2, "", "freezer", null)
+    ];
+
+    return { recipes: recipes, ideas: ideas, plan: plan, list: [], inventory: inventory, listRange: null };
   }
 
   /* =========================================================
@@ -1166,13 +1674,20 @@
     view: "recipes",
     q: "",
     tag: null,
+    ideaQ: "",
+    ideaTag: null,
     week: mondayOf(today()),
     drawerQ: "",
     scale: 1,
-    confirmDelete: null
+    confirmDelete: null,
+    hideHave: false
   };
 
   var DRAG = null;
+
+  /* Set while the inspiration editor is open, so a paste lands in it. */
+  var editorImages = null;
+  var editorRedrawShots = null;
 
   /* =========================================================
      recipes view
@@ -1234,6 +1749,223 @@
   }
 
   /* =========================================================
+     inspiration view
+     ========================================================= */
+  function ideaTags() {
+    var seen = {};
+    DB.ideas.forEach(function (i) {
+      (i.tags || []).forEach(function (t) { seen[t] = (seen[t] || 0) + 1; });
+    });
+    return Object.keys(seen).sort(function (a, b) { return seen[b] - seen[a] || a.localeCompare(b); });
+  }
+
+  function ideaMatches(i) {
+    if (ui.ideaTag && (i.tags || []).indexOf(ui.ideaTag) === -1) return false;
+    var q = normName(ui.ideaQ);
+    if (!q) return true;
+    return normName(i.title).indexOf(q) !== -1 ||
+      normName(i.note || "").indexOf(q) !== -1 ||
+      (i.jots || []).some(function (j) { return normName(j.name).indexOf(q) !== -1; });
+  }
+
+  function renderIdeas() {
+    var chips = document.getElementById("idea-chips");
+    chips.innerHTML = ideaTags().map(function (t) {
+      return '<button class="chip" data-idea-tag="' + esc(t) + '" aria-pressed="' + (ui.ideaTag === t) + '">' + esc(t) + "</button>";
+    }).join("");
+
+    var found = DB.ideas.filter(ideaMatches).sort(function (a, b) { return (b.created || 0) - (a.created || 0); });
+    var out = document.getElementById("ideas-out");
+
+    document.getElementById("ideas-sub").textContent = DB.ideas.length
+      ? (found.length === DB.ideas.length ? DB.ideas.length + " saved. Screenshots and notes, before they're recipes."
+                                          : found.length + " of " + DB.ideas.length + " match.")
+      : "Screenshots and notes, before they're recipes.";
+
+    if (!found.length) {
+      out.innerHTML = '<div class="empty"><h3>' + (DB.ideas.length ? "No matches" : "Nothing saved yet") + "</h3><p>" +
+        (DB.ideas.length
+          ? "Nothing here fits that search."
+          : "Drop in the screenshots you take of food articles, or type up the notes from your phone. Give each one a title so you can find it again, and jot what you'd need to buy.") +
+        "</p></div>";
+      return;
+    }
+
+    out.innerHTML = '<div class="grid-ideas">' + found.map(function (i) {
+      var first = (i.images || [])[0];
+      var url = imgURL(first);
+      var shots = (i.images || []).length;
+      return '<button class="idea-card" data-idea="' + i.id + '">' +
+        (url
+          ? '<div class="shot" style="background-image:url(\'' + url + '\')">' +
+              (shots > 1 ? '<span class="count">' + shots + " shots</span>" : "") + "</div>"
+          : '<div class="shot is-note"><span>' + esc((i.note || "No note yet").slice(0, 150)) + "</span></div>") +
+        '<div class="card-body">' +
+          '<span class="ttl">' + esc(i.title) + "</span>" +
+          /* With no screenshot the note is already the card's face — don't print it twice. */
+          (i.note && url ? '<p class="note">' + esc(i.note) + "</p>" : "") +
+          '<div class="card-tags">' + (i.tags || []).slice(0, 3).map(function (t) {
+            return '<span class="tag idea">' + esc(t) + "</span>";
+          }).join("") + "</div>" +
+          '<div class="card-meta"><span>' + (shots ? shots + (shots === 1 ? " shot" : " shots") : "note only") + "</span>" +
+            ((i.jots || []).length ? "<span>&middot;</span><span>" + i.jots.length + " to buy</span>" : "") +
+          "</div>" +
+        "</div></button>";
+    }).join("") + "</div>";
+  }
+
+  function showIdea(id) {
+    var i = ideaById(id);
+    if (!i) return;
+
+    openModal(
+      '<div class="modal-head"><div>' +
+        '<span class="eyebrow">Inspiration' + ((i.tags || []).length ? " &middot; " + esc(i.tags.join(" &middot; ")) : "") + "</span>" +
+        "<h2>" + esc(i.title) + "</h2></div>" +
+        '<button class="icon-btn" data-close aria-label="Close">&times;</button></div>' +
+      '<div class="modal-body">' +
+        ((i.images || []).length
+          ? '<div class="stack">' + i.images.map(function (ref) {
+              return '<img class="full-shot" src="' + imgURL(ref, "full") + '" alt="Saved screenshot" data-zoom="' + esc(ref) + '">';
+            }).join("") + "</div>"
+          : "") +
+        (i.note ? '<p class="note-body">' + esc(i.note) + "</p>" : "") +
+        (i.link ? '<div><h3 class="sect-title">Source</h3><a class="src-link" href="' + esc(i.link) + '" target="_blank" rel="noopener noreferrer">' + esc(i.link) + "</a></div>" : "") +
+        ((i.jots || []).length
+          ? '<div><h3 class="sect-title">To buy</h3><ul class="ing-list">' + i.jots.map(function (j) {
+              var have = invFind(j.name);
+              return '<li><span class="q">' + esc(qtyUnit(j.qty, j.unit) || "—") + "</span><span>" + esc(j.name) +
+                (have ? ' <span class="flag have">in the ' + esc(have.loc) + "</span>" : "") + "</span></li>";
+            }).join("") + "</ul></div>"
+          : '<p class="hint" style="color:var(--ink-faint);font-size:12.5px">No shopping notes yet — add what you\'d need to buy and it will flow into the list when you plan this.</p>') +
+      "</div>" +
+      '<div class="modal-foot">' +
+        '<button class="btn btn-primary" data-plan-idea="' + i.id + '">Plan it</button>' +
+        '<button class="btn" data-promote="' + i.id + '">Make it a recipe</button>' +
+        '<button class="btn" data-edit-idea="' + i.id + '">Edit</button>' +
+        '<span class="spacer"></span>' +
+        '<button class="btn btn-danger" data-del-idea="' + i.id + '">' + (ui.confirmDelete === i.id ? "Tap again to delete" : "Delete") + "</button>" +
+      "</div>"
+    );
+  }
+
+  function editIdea(id, presetImages) {
+    var i = id ? ideaById(id) : null;
+    var isNew = !i;
+    if (!i) i = { title: "", note: "", link: "", tags: [], images: [], jots: [] };
+    var images = (presetImages || []).concat(i.images || []);
+
+    function shotsHTML() {
+      return images.length
+        ? images.map(function (ref) {
+            return '<div class="s" style="background-image:url(\'' + imgURL(ref) + '\')">' +
+              '<button class="icon-btn" data-rm-shot="' + esc(ref) + '" aria-label="Remove screenshot">&times;</button></div>';
+          }).join("")
+        : '<p class="hint" style="color:var(--ink-faint);font-size:12.5px">No screenshots yet.</p>';
+    }
+
+    openModal(
+      '<div class="modal-head"><div><span class="eyebrow">' + (isNew ? "New" : "Editing") + " inspiration</span>" +
+        "<h2>" + (isNew ? "Save an idea" : esc(i.title)) + "</h2></div>" +
+        '<button class="icon-btn" data-close aria-label="Close">&times;</button></div>' +
+      '<div class="modal-body">' +
+        '<label class="lbl"><span>Title</span><input class="field" id="i-title" value="' + esc(i.title) + '" placeholder="What is it?"></label>' +
+        '<label class="lbl"><span>Note</span><textarea class="field" id="i-note" rows="5" placeholder="What caught your eye — the method, the ingredients, where you saw it">' + esc(i.note) + "</textarea></label>" +
+        '<label class="lbl"><span>Link (optional)</span><input class="field" id="i-link" value="' + esc(i.link || "") + '" placeholder="https://"></label>' +
+        '<label class="lbl"><span>Tags (comma separated)</span><input class="field" id="i-tags" value="' + esc((i.tags || []).join(", ")) + '" placeholder="weeknight, try-soon"></label>' +
+        '<div><h3 class="sect-title">Screenshots</h3><div class="shots" id="i-shots">' + shotsHTML() + "</div>" +
+          '<input type="file" id="i-file" accept="image/*" multiple class="sr">' +
+          '<button class="btn btn-sm" id="i-add-shot" style="margin-top:9px">Add screenshots</button>' +
+          '<p class="hint" style="font-size:11.5px;color:var(--ink-faint);margin-top:6px">You can also paste one with ⌘V while this is open.</p></div>' +
+        '<div><h3 class="sect-title">To buy</h3><div class="stack" id="i-jots">' +
+          ((i.jots || []).length ? i.jots.map(ingRowHTML).join("") : ingRowHTML()) + "</div>" +
+          '<button class="btn btn-sm" id="i-add-jot" style="margin-top:8px">+ Item</button>' +
+          '<p class="hint" style="font-size:11.5px;color:var(--ink-faint);margin-top:6px">These join the shopping list when you plan this idea into a week.</p></div>' +
+      "</div>" +
+      '<div class="modal-foot"><button class="btn btn-primary" id="i-save">' + (isNew ? "Save idea" : "Save changes") + "</button>" +
+        '<button class="btn btn-ghost" data-close>Cancel</button></div>',
+
+      function (m) {
+        editorImages = images;
+        editorRedrawShots = function () { m.querySelector("#i-shots").innerHTML = shotsHTML(); };
+
+        m.querySelector("#i-add-shot").addEventListener("click", function () { m.querySelector("#i-file").click(); });
+        m.querySelector("#i-file").addEventListener("change", function (ev) {
+          storeImages(ev.target.files).then(function (refs) {
+            if (!refs.length) return;
+            refs.forEach(function (r) { images.push(r); });
+            editorRedrawShots();
+          });
+        });
+        m.querySelector("#i-add-jot").addEventListener("click", function () {
+          m.querySelector("#i-jots").insertAdjacentHTML("beforeend", ingRowHTML());
+        });
+        m.addEventListener("click", function (ev) {
+          var rm = ev.target.closest("[data-rm-shot]");
+          if (rm) {
+            var ref = rm.dataset.rmShot;
+            images = images.filter(function (x) { return x !== ref; });
+            editorImages = images;
+            editorRedrawShots();
+            return;
+          }
+          var rr = ev.target.closest("[data-rm-row]");
+          if (rr) rr.parentElement.remove();
+        });
+
+        m.querySelector("#i-save").addEventListener("click", function () {
+          var title = m.querySelector("#i-title").value.trim();
+          var note = m.querySelector("#i-note").value.trim();
+          if (!title && !note) {
+            m.querySelector("#i-title").focus();
+            toast("Give it a title or a note so you can find it later.");
+            return;
+          }
+
+          var patch = {
+            title: title || note.split("\n")[0].slice(0, 60),
+            note: note,
+            link: m.querySelector("#i-link").value.trim(),
+            tags: m.querySelector("#i-tags").value.split(",").map(function (s) { return s.trim().toLowerCase(); }).filter(Boolean),
+            images: images,
+            jots: readIngRows(m.querySelector("#i-jots"))
+          };
+
+          if (isNew) {
+            patch.id = uid();
+            patch.created = Date.now();
+            DB.ideas.unshift(patch);
+          } else {
+            var target = ideaById(id);
+            Object.keys(patch).forEach(function (k) { target[k] = patch[k]; });
+          }
+
+          save();
+          gcImages();
+          closeModal();
+          render();
+          toast(isNew ? "Saved to inspiration." : "Changes saved.");
+        });
+      }
+    );
+  }
+
+  /* Carry an idea over into a real recipe, keeping the shot and the jots. */
+  function promoteIdea(id) {
+    var i = ideaById(id);
+    if (!i) return;
+    closeModal();
+    editRecipe(null, {
+      title: i.title,
+      description: (i.note || "").split("\n")[0].slice(0, 200),
+      photo: (i.images || [])[0] || null,
+      ingredients: (i.jots || []).slice(),
+      tags: (i.tags || []).slice(),
+      fromIdea: i.id
+    });
+  }
+
+  /* =========================================================
      planner view
      ========================================================= */
   function entriesFor(date, slot) {
@@ -1261,19 +1993,23 @@
         return '<div class="slot"><span class="eyebrow">' + slot + "</span>" +
           '<div class="drop" data-date="' + date + '" data-slot="' + slot + '">' +
             mine.map(function (e) {
-              var r = byId(e.recipeId);
-              if (!r) return "";
-              var srv = e.servings || r.servings;
-              return '<div class="meal" draggable="true" data-entry="' + e.id + '">' +
+              var ref = planRef(e);
+              if (!ref) return "";
+              var isIdea = e.kind === "idea";
+              var openAttr = isIdea ? 'data-idea="' + ref.id + '"' : 'data-open="' + ref.id + '"';
+              return '<div class="meal' + (isIdea ? " is-idea" : "") + '" draggable="true" data-entry="' + e.id + '">' +
                 '<div class="meal-top">' +
-                  '<button class="meal-title" data-open="' + r.id + '">' + esc(r.title) + "</button>" +
-                  '<button class="icon-btn" data-unplan="' + e.id + '" aria-label="Remove ' + esc(r.title) + ' from ' + slot + '">&times;</button>' +
+                  '<button class="meal-title" ' + openAttr + ">" + esc(ref.title) + "</button>" +
+                  '<button class="icon-btn" data-unplan="' + e.id + '" aria-label="Remove ' + esc(ref.title) + ' from ' + slot + '">&times;</button>' +
                 "</div>" +
-                '<div class="meal-foot">' +
-                  '<button class="mini-btn" data-srv="' + e.id + '" data-dir="-1" aria-label="Fewer servings">&minus;</button>' +
-                  '<span class="srv">' + srv + "×</span>" +
-                  '<button class="mini-btn" data-srv="' + e.id + '" data-dir="1" aria-label="More servings">+</button>' +
-                "</div></div>";
+                (isIdea
+                  ? '<div class="meal-foot"><span class="flag">idea</span></div>'
+                  : '<div class="meal-foot">' +
+                      '<button class="mini-btn" data-srv="' + e.id + '" data-dir="-1" aria-label="Fewer servings">&minus;</button>' +
+                      '<span class="srv">' + (e.servings || ref.servings) + "×</span>" +
+                      '<button class="mini-btn" data-srv="' + e.id + '" data-dir="1" aria-label="More servings">+</button>' +
+                    "</div>") +
+                "</div>";
             }).join("") +
             '<button class="drop-add" data-pick-date="' + date + '" data-pick-slot="' + slot + '">+ add</button>' +
           "</div></div>";
@@ -1284,14 +2020,24 @@
     board.innerHTML = html;
 
     var dq = normName(ui.drawerQ);
-    var pool = DB.recipes.filter(function (r) { return !dq || normName(r.title).indexOf(dq) !== -1; })
-      .sort(function (a, b) { return a.title.localeCompare(b.title); });
+    function named(x) { return !dq || normName(x.title).indexOf(dq) !== -1; }
+    var byTitle = function (a, b) { return a.title.localeCompare(b.title); };
 
-    document.getElementById("drawer-list").innerHTML = pool.length
-      ? pool.map(function (r) {
-          return '<button class="pill" draggable="true" data-recipe="' + r.id + '" data-open="' + r.id + '" title="Drag onto a slot, or open it">' + esc(r.title) + "</button>";
-        }).join("")
-      : '<p class="hint">No recipes match.</p>';
+    var pool = DB.recipes.filter(named).sort(byTitle)
+      .map(function (r) {
+        return '<button class="pill" draggable="true" data-recipe="' + r.id + '" data-open="' + r.id + '" title="Drag onto a slot, or open it">' + esc(r.title) + "</button>";
+      });
+
+    var ideaPool = DB.ideas.filter(named).sort(byTitle)
+      .map(function (i) {
+        return '<button class="pill is-idea" draggable="true" data-idea-drag="' + i.id + '" data-idea="' + i.id + '" title="Drag onto a slot, or open it">' + esc(i.title) + "</button>";
+      });
+
+    document.getElementById("drawer-list").innerHTML =
+      (pool.length || ideaPool.length)
+        ? (pool.length ? '<p class="eyebrow" style="padding:2px 2px 2px">Recipes</p>' + pool.join("") : "") +
+          (ideaPool.length ? '<p class="eyebrow" style="padding:8px 2px 2px">Inspiration</p>' + ideaPool.join("") : "")
+        : '<p class="hint">Nothing matches.</p>';
   }
 
   /* =========================================================
@@ -1305,12 +2051,10 @@
     var index = {};
 
     entries.forEach(function (e) {
-      var r = byId(e.recipeId);
-      if (!r) return;
-      var base = r.servings || 1;
-      var scale = (e.servings || base) / base;
+      var src = planIngredients(e);
+      if (!src.title) return;
 
-      (r.ingredients || []).forEach(function (ing) {
+      src.list.forEach(function (ing) {
         if (!String(ing.name).trim()) return;
         var key = normName(ing.name) + "|" + (ing.unit || "");
         var row = index[key];
@@ -1320,10 +2064,10 @@
           acc.push(row);
         }
         if (typeof ing.qty === "number" && isFinite(ing.qty)) {
-          row.qty += ing.qty * scale;
+          row.qty += ing.qty * src.scale;
           row.hasQty = true;
         }
-        if (row.from.indexOf(r.title) === -1) row.from.push(r.title);
+        if (row.from.indexOf(src.title) === -1) row.from.push(src.title);
       });
     });
 
@@ -1372,8 +2116,14 @@
     var head = document.getElementById("ticket-head");
     if (!head) return;
     var c = listCounts();
-    head.innerHTML = '<span class="eyebrow">' + c.left + ' to buy</span><span class="spacer"></span>' +
-      (c.done ? '<button class="btn btn-sm" id="clear-checked">Clear ' + c.done + ' ticked</button>' : "") +
+    var have = DB.list.filter(function (i) { return invFind(i.name); }).length;
+    head.innerHTML = '<span class="eyebrow">' + c.left + ' to buy</span>' +
+      (have ? '<span class="flag have">' + have + ' already in the kitchen</span>' : "") +
+      '<span class="spacer"></span>' +
+      (have ? '<button class="btn btn-sm" id="toggle-have" aria-pressed="' + ui.hideHave + '">' +
+        (ui.hideHave ? "Show all" : "Hide what I have") + "</button>" : "") +
+      (c.done ? '<button class="btn btn-sm" id="stow-ticked">Put ' + c.done + ' away</button>' : "") +
+      (c.done ? '<button class="btn btn-sm" id="clear-checked">Clear ticked</button>' : "") +
       '<button class="btn btn-sm btn-danger" id="clear-all">Empty list</button>';
   }
 
@@ -1402,22 +2152,172 @@
     function row(i) {
       var q = qtyUnit(i.qty, i.unit);
       var from = i.source === "manual" ? "added by hand" : (i.from || []).join(", ");
+      var stock = invFind(i.name);
       return '<label class="item' + (i.checked ? " is-checked" : "") + '">' +
         '<input type="checkbox" data-check="' + i.id + '"' + (i.checked ? " checked" : "") + ">" +
         '<span class="qty">' + esc(q || "—") + "</span>" +
-        '<span class="nm">' + esc(i.name) + (from ? ' <span class="from">' + esc(from) + "</span>" : "") + "</span>" +
+        '<span class="nm">' + esc(i.name) + (from ? ' <span class="from">' + esc(from) + "</span>" : "") +
+          (stock ? '<span class="flag have">' + esc(qtyUnit(stock.qty, stock.unit) || "some") + " in the " + esc(stock.loc) + "</span>" : "") +
+        "</span>" +
         '<button class="icon-btn" data-drop-item="' + i.id + '" aria-label="Remove ' + esc(i.name) + '">&times;</button>' +
         "</label>";
     }
 
     /* Stored order is kept as-is: a ticked row stays put instead of
        jumping to another section under the shopper's thumb. */
+    var shown = ui.hideHave ? DB.list.filter(function (i) { return !invFind(i.name); }) : DB.list;
+
     out.innerHTML =
       '<div class="ticket-head" id="ticket-head"></div>' +
-      DB.list.map(row).join("") +
+      (shown.length
+        ? shown.map(row).join("")
+        : '<div class="empty" style="border:0"><h3>Nothing left to buy</h3><p>Everything on this list is already in your kitchen.</p></div>') +
       addRow;
 
     renderTicketHead();
+  }
+
+  /* =========================================================
+     kitchen view
+     ========================================================= */
+  function unitOptions(sel) {
+    return UNITS.map(function (u) {
+      return '<option value="' + u + '"' + ((sel || "") === u ? " selected" : "") + ">" + (u || "—") + "</option>";
+    }).join("");
+  }
+
+  function renderKitchen() {
+    var soon = expiringSoon();
+    document.getElementById("kitchen-stats").innerHTML =
+      LOCS.map(function (loc) {
+        var n = DB.inventory.filter(function (i) { return i.loc === loc; }).length;
+        return '<div class="stat"><span class="eyebrow">' + loc + '</span><div class="v">' + n + "</div></div>";
+      }).join("") +
+      '<div class="stat"><span class="eyebrow">Use up soon</span><div class="v"' +
+        (soon ? ' style="color:var(--turmeric)"' : "") + ">" + soon + "</div></div>";
+
+    document.getElementById("kitchen-out").innerHTML = LOCS.map(function (loc) {
+      var mine = DB.inventory.filter(function (i) { return i.loc === loc; }).sort(function (a, b) {
+        if (a.useBy && b.useBy) return a.useBy < b.useBy ? -1 : 1;
+        if (a.useBy) return -1;
+        if (b.useBy) return 1;
+        return a.name.localeCompare(b.name);
+      });
+
+      return '<div class="cupboard" data-loc="' + loc + '">' +
+        '<div class="cupboard-head"><h2>' + loc.charAt(0).toUpperCase() + loc.slice(1) + "</h2>" +
+          '<span class="n">' + mine.length + " item" + (mine.length === 1 ? "" : "s") + "</span></div>" +
+        (mine.length
+          ? mine.map(function (i) {
+              return '<button class="inv" data-inv="' + i.id + '">' +
+                '<span class="nm">' + esc(i.name) + "</span>" +
+                expiryFlag(i.useBy) +
+                '<span class="q">' + esc(qtyUnit(i.qty, i.unit) || "—") + "</span>" +
+                "</button>";
+            }).join("")
+          : '<p class="hint" style="padding:16px 14px;color:var(--ink-faint);font-size:12.5px">Empty.</p>') +
+        '<div class="inv-add">' +
+          '<label class="sr" for="in-' + loc + '">Add to ' + loc + '</label>' +
+          '<input class="field n" id="in-' + loc + '" data-add-name="' + loc + '" placeholder="Add to ' + loc + '…" autocomplete="off">' +
+          '<label class="sr" for="iq-' + loc + '">Quantity</label>' +
+          '<input class="field q" id="iq-' + loc + '" data-add-qty="' + loc + '" placeholder="Qty" inputmode="decimal">' +
+          '<label class="sr" for="iu-' + loc + '">Unit</label>' +
+          '<select class="field u" id="iu-' + loc + '" data-add-unit="' + loc + '">' + unitOptions("") + "</select>" +
+          '<button class="btn btn-sm btn-primary" data-add-inv="' + loc + '">Add</button>' +
+        "</div></div>";
+    }).join("");
+  }
+
+  function editInvItem(id) {
+    var it = DB.inventory.filter(function (x) { return x.id === id; })[0];
+    if (!it) return;
+
+    openModal(
+      '<div class="modal-head"><div><span class="eyebrow">In the ' + esc(it.loc) + "</span>" +
+        "<h2>" + esc(it.name) + "</h2></div>" +
+        '<button class="icon-btn" data-close aria-label="Close">&times;</button></div>' +
+      '<div class="modal-body">' +
+        '<label class="lbl"><span>Item</span><input class="field" id="k-name" value="' + esc(it.name) + '"></label>' +
+        '<div class="row-3">' +
+          '<label class="lbl"><span>Quantity</span><input class="field" id="k-qty" inputmode="decimal" value="' + esc(it.qty == null ? "" : it.qty) + '"></label>' +
+          '<label class="lbl"><span>Unit</span><select class="field" id="k-unit">' + unitOptions(it.unit) + "</select></label>" +
+          '<label class="lbl"><span>Where</span><select class="field" id="k-loc">' +
+            LOCS.map(function (l) { return '<option value="' + l + '"' + (l === it.loc ? " selected" : "") + ">" + l + "</option>"; }).join("") +
+          "</select></label>" +
+        "</div>" +
+        '<label class="lbl" style="min-width:0"><span>Use by (optional)</span><input class="field" type="date" id="k-useby" value="' + esc(it.useBy || "") + '"></label>' +
+      "</div>" +
+      '<div class="modal-foot"><button class="btn btn-primary" id="k-save">Save</button>' +
+        '<button class="btn btn-ghost" data-close>Cancel</button><span class="spacer"></span>' +
+        '<button class="btn btn-danger" id="k-del">Remove</button></div>',
+      function (m) {
+        m.querySelector("#k-save").addEventListener("click", function () {
+          var name = m.querySelector("#k-name").value.trim();
+          if (!name) { m.querySelector("#k-name").focus(); return; }
+          var raw = m.querySelector("#k-qty").value.trim();
+          var q = raw === "" ? null : Number(raw);
+          it.name = name;
+          it.qty = (q == null || !isFinite(q)) ? null : q;
+          it.unit = m.querySelector("#k-unit").value;
+          it.loc = m.querySelector("#k-loc").value;
+          it.useBy = m.querySelector("#k-useby").value || null;
+          save();
+          closeModal();
+          render();
+        });
+        m.querySelector("#k-del").addEventListener("click", function () {
+          DB.inventory = DB.inventory.filter(function (x) { return x.id !== id; });
+          save();
+          closeModal();
+          render();
+          toast("Removed from the " + it.loc + ".");
+        });
+      }
+    );
+  }
+
+  /* Ticked things you've just bought, filed into the kitchen. */
+  function stowTicked() {
+    var bought = DB.list.filter(function (i) { return i.checked; });
+    if (!bought.length) return;
+
+    openModal(
+      '<div class="modal-head"><div><span class="eyebrow">After the shop</span>' +
+        "<h2>Put " + bought.length + " item" + (bought.length === 1 ? "" : "s") + " away</h2></div>" +
+        '<button class="icon-btn" data-close aria-label="Close">&times;</button></div>' +
+      '<div class="modal-body"><p style="font-size:13.5px;color:var(--ink-soft)">' +
+        "Check where each one goes. They'll be added to your kitchen and cleared off the list.</p>" +
+        '<div class="stack">' + bought.map(function (i) {
+          return '<div class="ing-row" data-stow="' + i.id + '" style="grid-template-columns:minmax(0,1fr) 108px">' +
+            '<span style="font-size:13.5px;overflow-wrap:anywhere">' + esc(i.name) +
+              '<span class="from" style="display:block;color:var(--ink-faint);font-family:var(--mono);font-size:10.5px">' +
+              esc(qtyUnit(i.qty, i.unit) || "no quantity") + "</span></span>" +
+            '<select class="field" data-stow-loc aria-label="Where does ' + esc(i.name) + ' go">' +
+              LOCS.map(function (l) {
+                return '<option value="' + l + '"' + (guessLoc(i.name) === l ? " selected" : "") + ">" + l + "</option>";
+              }).join("") + "</select></div>";
+        }).join("") + "</div></div>" +
+      '<div class="modal-foot"><button class="btn btn-primary" id="stow-go">Put away</button>' +
+        '<button class="btn btn-ghost" data-close>Cancel</button></div>',
+      function (m) {
+        m.querySelector("#stow-go").addEventListener("click", function () {
+          var moved = 0;
+          m.querySelectorAll("[data-stow]").forEach(function (rowEl) {
+            var item = DB.list.filter(function (x) { return x.id === rowEl.dataset.stow; })[0];
+            if (!item) return;
+            addToInventory(item.name, item.qty, item.unit, rowEl.querySelector("[data-stow-loc]").value, null);
+            moved++;
+          });
+          var ids = {};
+          m.querySelectorAll("[data-stow]").forEach(function (rowEl) { ids[rowEl.dataset.stow] = true; });
+          DB.list = DB.list.filter(function (i) { return !ids[i.id]; });
+          save();
+          closeModal();
+          render();
+          toast(moved + " put away in the kitchen.");
+        });
+      }
+    );
   }
 
   /* =========================================================
@@ -1440,6 +2340,8 @@
     document.body.style.overflow = "";
     ui.confirmDelete = null;
     detail = null;
+    editorImages = null;
+    editorRedrawShots = null;
   }
 
   function modalOpen() {
@@ -1461,12 +2363,19 @@
           "<h2>" + esc(r.title) + "</h2></div>" +
           '<button class="icon-btn" data-close aria-label="Close">&times;</button></div>' +
         '<div class="modal-body">' +
-          '<div class="hero-photo" style="' + thumbStyle(r) + '"></div>' +
+          '<div class="hero-photo" style="' + thumbStyle(r, "full") + '"></div>' +
           (r.description ? "<p>" + esc(r.description) + "</p>" : "") +
           '<div class="facts">' +
             '<div class="fact"><span class="eyebrow">Prep</span><span class="v">' + (r.prep || 0) + " min</span></div>" +
             '<div class="fact"><span class="eyebrow">Cook</span><span class="v">' + (r.cook || 0) + " min</span></div>" +
             '<div class="fact"><span class="eyebrow">Recipe serves</span><span class="v">' + (r.servings || "?") + "</span></div>" +
+            (function () {
+              var named = (r.ingredients || []).filter(function (i) { return String(i.name).trim(); });
+              if (!named.length) return "";
+              var have = named.filter(function (i) { return invFind(i.name); }).length;
+              return '<div class="fact"><span class="eyebrow">In your kitchen</span><span class="v"' +
+                (have === named.length ? ' style="color:var(--basil)"' : "") + ">" + have + " of " + named.length + "</span></div>";
+            })() +
           "</div>" +
           '<div class="scaler">' +
             '<span class="eyebrow">Scale to</span>' +
@@ -1478,8 +2387,11 @@
           "</div>" +
           "<div><h3 class=\"sect-title\">Ingredients</h3><ul class=\"ing-list\">" +
             (r.ingredients || []).map(function (i) {
+              var stock = invFind(i.name);
               return "<li><span class=\"q\">" + esc(qtyUnit(i.qty == null ? null : i.qty * factor, i.unit) || "—") +
-                "</span><span>" + esc(i.name) + "</span></li>";
+                "</span><span>" + esc(i.name) +
+                (stock ? ' <span class="flag have">in the ' + esc(stock.loc) + "</span>" : "") +
+                "</span></li>";
             }).join("") + "</ul></div>" +
           "<div><h3 class=\"sect-title\">Method</h3><ol class=\"step-list\">" +
             (r.steps || []).map(function (s) { return "<li><span>" + esc(s) + "</span></li>"; }).join("") + "</ol></div>" +
@@ -1508,16 +2420,39 @@
       '<button class="icon-btn" data-rm-row aria-label="Remove ingredient">&times;</button></div>';
   }
 
+  function readIngRows(box) {
+    var out = [];
+    box.querySelectorAll("[data-ing-row]").forEach(function (row) {
+      var name = row.querySelector('[data-f="name"]').value.trim();
+      if (!name) return;
+      var raw = row.querySelector('[data-f="qty"]').value.trim();
+      var qty = raw === "" ? null : Number(raw);
+      out.push({
+        name: name,
+        qty: (qty == null || !isFinite(qty)) ? null : qty,
+        unit: row.querySelector('[data-f="unit"]').value
+      });
+    });
+    return out;
+  }
+
   function stepRowHTML(text, n) {
     return '<div class="step-row" data-step-row><span class="n">' + n + "</span>" +
       '<textarea class="field" rows="2" data-f="step" placeholder="Describe the step" aria-label="Step ' + n + '">' + esc(text || "") + "</textarea>" +
       '<button class="icon-btn" data-rm-row aria-label="Remove step">&times;</button></div>';
   }
 
-  function editRecipe(id) {
+  function editRecipe(id, preset) {
     var r = id ? byId(id) : null;
     var isNew = !r;
-    if (!r) r = { title: "", description: "", servings: 4, prep: 10, cook: 20, tags: [], photo: null, ingredients: [{ name: "", qty: "", unit: "" }], steps: [""] };
+    if (!r) {
+      r = { title: "", description: "", servings: 4, prep: 10, cook: 20, tags: [], photo: null, ingredients: [{ name: "", qty: "", unit: "" }], steps: [""] };
+      if (preset) {
+        Object.keys(preset).forEach(function (k) { if (k !== "fromIdea") r[k] = preset[k]; });
+        if (!r.ingredients.length) r.ingredients = [{ name: "", qty: "", unit: "" }];
+        if (!r.steps || !r.steps.length) r.steps = [""];
+      }
+    }
     var photo = r.photo;
 
     openModal(
@@ -1534,7 +2469,7 @@
         "</div>" +
         '<label class="lbl"><span>Tags (comma separated)</span><input class="field" id="f-tags" value="' + esc((r.tags || []).join(", ")) + '" placeholder="vegetarian, fast"></label>' +
         '<div><h3 class="sect-title">Photo</h3><div class="photo-pick">' +
-          '<div class="prev" id="f-prev" style="' + (photo ? "background-image:url('" + photo + "')" : thumbStyle({ title: r.title || "new", photo: null }) ) + '"></div>' +
+          '<div class="prev" id="f-prev" style="' + thumbStyle({ title: r.title || "new", photo: photo }) + '"></div>' +
           "<div>" +
             '<input type="file" id="f-photo" accept="image/*" class="sr">' +
             '<button class="btn btn-sm" id="f-photo-btn">Choose image</button> ' +
@@ -1579,10 +2514,10 @@
         m.querySelector("#f-photo").addEventListener("change", function (ev) {
           var file = ev.target.files && ev.target.files[0];
           if (!file) return;
-          shrink(file, function (dataUrl) {
-            photo = dataUrl;
-            m.querySelector("#f-prev").style.backgroundImage = "url('" + dataUrl + "')";
-          });
+          storeImage(file).then(function (ref) {
+            photo = ref;
+            m.querySelector("#f-prev").style.backgroundImage = "url('" + imgURL(ref) + "')";
+          }, function () { /* processImage already reported it */ });
         });
 
         m.querySelector("#f-save").addEventListener("click", function () {
@@ -1593,14 +2528,7 @@
             return;
           }
 
-          var ings = [];
-          m.querySelectorAll("#f-ings [data-ing-row]").forEach(function (row) {
-            var name = row.querySelector('[data-f="name"]').value.trim();
-            if (!name) return;
-            var raw = row.querySelector('[data-f="qty"]').value.trim();
-            var qty = raw === "" ? null : Number(raw);
-            ings.push({ name: name, qty: (qty == null || !isFinite(qty)) ? null : qty, unit: row.querySelector('[data-f="unit"]').value });
-          });
+          var ings = readIngRows(m.querySelector("#f-ings"));
 
           var steps = [];
           m.querySelectorAll("#f-steps [data-f=\"step\"]").forEach(function (t) {
@@ -1635,45 +2563,89 @@
           }
 
           save();
+          gcImages();
           closeModal();
-          render();
-          toast(isNew ? "“" + title + "” saved." : "Changes saved.");
+
+          /* Promoting an idea moves you with it, so the new recipe is in view. */
+          if (isNew && preset && preset.fromIdea && ui.view !== "recipes") setView("recipes");
+          else render();
+
+          toast(isNew
+            ? (preset && preset.fromIdea ? "“" + title + "” is a recipe now — the idea is still in Inspiration." : "“" + title + "” saved.")
+            : "Changes saved.");
         });
       }
     );
   }
 
-  /* Downscale to keep localStorage viable. */
-  function shrink(file, done) {
+  /* Two sizes per image: a legible full copy (article screenshots are
+     mostly small text, so this stays generous) and a grid thumbnail. */
+  function processImage(file, done, fail) {
+    if (!file || !/^image\//.test(file.type || "")) {
+      if (fail) fail();
+      return;
+    }
     var reader = new FileReader();
     reader.onload = function () {
       var img = new Image();
       img.onload = function () {
-        var max = 720;
-        var w = img.width, h = img.height;
-        var ratio = Math.min(1, max / Math.max(w, h));
-        var c = document.createElement("canvas");
-        c.width = Math.round(w * ratio);
-        c.height = Math.round(h * ratio);
-        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+        function draw(max, quality) {
+          var ratio = Math.min(1, max / Math.max(img.width, img.height));
+          var c = document.createElement("canvas");
+          c.width = Math.max(1, Math.round(img.width * ratio));
+          c.height = Math.max(1, Math.round(img.height * ratio));
+          var ctx = c.getContext("2d");
+          ctx.fillStyle = "#fff";
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          return c.toDataURL("image/jpeg", quality);
+        }
         try {
-          done(c.toDataURL("image/jpeg", 0.72));
+          done({ full: draw(1500, 0.82), thumb: draw(420, 0.7), w: img.width, h: img.height });
         } catch (e) {
-          toast("Couldn't read that image.");
+          toast("Couldn't process that image.");
+          if (fail) fail();
         }
       };
-      img.onerror = function () { toast("Couldn't read that image."); };
+      img.onerror = function () { toast("Couldn't read that image."); if (fail) fail(); };
       img.src = reader.result;
     };
-    reader.onerror = function () { toast("Couldn't read that file."); };
+    reader.onerror = function () { toast("Couldn't read that file."); if (fail) fail(); };
     reader.readAsDataURL(file);
   }
 
-  /* ---- pick a recipe for a slot ---- */
+  function storeImage(file) {
+    return new Promise(function (res, rej) {
+      processImage(file, function (rec) {
+        var key = uid();
+        IMG.put(key, rec).then(function () { res("img:" + key); }, function () {
+          toast("Couldn't save that image — storage is full.");
+          rej();
+        });
+      }, rej);
+    });
+  }
+
+  function storeImages(files) {
+    var jobs = [];
+    for (var i = 0; i < files.length; i++) {
+      if (/^image\//.test(files[i].type || "")) jobs.push(storeImage(files[i]));
+    }
+    return Promise.all(jobs.map(function (p) { return p.catch(function () { return null; }); }))
+      .then(function (refs) { return refs.filter(Boolean); });
+  }
+
+  /* ---- pick something for a slot ---- */
   function pickRecipe(date, slot) {
-    var pool = DB.recipes.slice().sort(function (a, b) { return a.title.localeCompare(b.title); });
+    var byTitle = function (a, b) { return a.title.localeCompare(b.title); };
+    var pool = DB.recipes.slice().sort(byTitle).map(function (r) {
+      return { kind: "recipe", id: r.id, title: r.title, meta: "serves " + (r.servings || "?") };
+    }).concat(DB.ideas.slice().sort(byTitle).map(function (i) {
+      return { kind: "idea", id: i.id, title: i.title, meta: "idea" };
+    }));
+
     if (!pool.length) {
-      toast("Add a recipe first.");
+      toast("Add a recipe or an idea first.");
       return;
     }
 
@@ -1689,8 +2661,8 @@
           var hits = pool.filter(function (r) { return !f || normName(r.title).indexOf(f) !== -1; });
           m.querySelector("#pk-list").innerHTML = hits.length
             ? hits.map(function (r) {
-                return '<button class="pill" data-assign="' + r.id + '">' + esc(r.title) +
-                  '<span class="from" style="margin-left:auto;color:var(--ink-faint);font-family:var(--mono);font-size:10.5px">serves ' + (r.servings || "?") + "</span></button>";
+                return '<button class="pill' + (r.kind === "idea" ? " is-idea" : "") + '" data-assign="' + r.id + '" data-kind="' + r.kind + '">' + esc(r.title) +
+                  '<span class="from" style="margin-left:auto;color:var(--ink-faint);font-family:var(--mono);font-size:10.5px">' + esc(r.meta) + "</span></button>";
               }).join("")
             : '<p class="hint" style="color:var(--ink-faint);font-size:12.5px">No matches.</p>';
         }
@@ -1699,16 +2671,16 @@
         m.addEventListener("click", function (ev) {
           var a = ev.target.closest("[data-assign]");
           if (!a) return;
-          assign(a.dataset.assign, date, slot);
+          assign(a.dataset.kind, a.dataset.assign, date, slot);
           closeModal();
         });
       }
     );
   }
 
-  /* ---- add to week, from the recipe detail ---- */
-  function addToWeek(id) {
-    var r = byId(id);
+  /* ---- add to week, from a recipe or an idea ---- */
+  function addToWeek(kind, id) {
+    var r = kind === "idea" ? ideaById(id) : byId(id);
     if (!r) return;
 
     openModal(
@@ -1725,7 +2697,7 @@
         m.querySelector("#aw-go").addEventListener("click", function () {
           var date = m.querySelector("#aw-date").value;
           if (!date) { toast("Pick a date."); return; }
-          assign(id, date, m.querySelector("#aw-slot").value);
+          assign(kind, id, date, m.querySelector("#aw-slot").value);
           ui.week = mondayOf(date);
           closeModal();
           setView("plan");
@@ -1734,13 +2706,13 @@
     );
   }
 
-  function assign(recipeId, date, slot) {
-    var r = byId(recipeId);
-    if (!r) return;
-    DB.plan.push({ id: uid(), recipeId: recipeId, date: date, slot: slot, servings: null });
+  function assign(kind, refId, date, slot) {
+    var ref = kind === "idea" ? ideaById(refId) : byId(refId);
+    if (!ref) return;
+    DB.plan.push({ id: uid(), kind: kind, refId: refId, date: date, slot: slot, servings: null });
     save();
     render();
-    toast(r.title + " → " + slot + ", " + prettyDate(date));
+    toast(ref.title + " → " + slot + ", " + prettyDate(date));
   }
 
   /* =========================================================
@@ -1748,15 +2720,50 @@
      ========================================================= */
   function showExport() {
     var json = JSON.stringify(DB, null, 2);
+    var canSave = !!(window.claude && window.claude.downloads);
+    var shots = IMG.keys().length;
+    var mb = Math.round(IMG.bytes() / 104857.6) / 10;
+
     openModal(
       '<div class="modal-head"><div><span class="eyebrow">Backup</span><h2>Your data</h2></div>' +
         '<button class="icon-btn" data-close aria-label="Close">&times;</button></div>' +
-      '<div class="modal-body"><p style="font-size:13.5px;color:var(--ink-soft)">Recipes, plan and list as JSON — keep a copy if you clear this browser.</p>' +
-        '<textarea class="field" id="ex-t" rows="12" readonly style="font-family:var(--mono);font-size:11.5px"></textarea></div>' +
-      '<div class="modal-foot"><button class="btn btn-primary" id="ex-copy">Copy</button>' +
+      '<div class="modal-body"><p style="font-size:13.5px;color:var(--ink-soft)">' +
+        "Recipes, inspiration, plan, list and kitchen — keep a copy if you ever clear this browser." +
+        (shots ? " Your " + shots + " screenshot" + (shots === 1 ? "" : "s") + " (" + mb + " MB) " +
+          (canSave ? "are included in the downloaded file only." : "are stored separately and are not in this text.") : "") +
+        "</p>" +
+        '<textarea class="field" id="ex-t" rows="10" readonly style="font-family:var(--mono);font-size:11.5px"></textarea></div>' +
+      '<div class="modal-foot">' +
+        (canSave ? '<button class="btn btn-primary" id="ex-save">Download backup</button>' : "") +
+        '<button class="btn' + (canSave ? "" : " btn-primary") + '" id="ex-copy">Copy text</button>' +
         '<button class="btn btn-ghost" data-close>Done</button></div>',
       function (m) {
         m.querySelector("#ex-t").value = json;
+
+        var saveBtn = m.querySelector("#ex-save");
+        if (saveBtn) {
+          saveBtn.addEventListener("click", function () {
+            function offer(withImages) {
+              return window.claude.downloads.save({
+                filename: "mise-backup-" + today() + ".json",
+                data: JSON.stringify({ app: "mise", saved: new Date().toISOString(), data: DB, images: withImages ? IMG.dump() : null })
+              });
+            }
+            saveBtn.disabled = true;
+            offer(true).then(function () {
+              toast("Backup saved.");
+            }, function (err) {
+              var code = err && err.code;
+              if (code === "too_large") {
+                return offer(false).then(function () {
+                  toast("Saved without the screenshots — the full backup was too big.");
+                }, function () { toast("Couldn't save the backup."); });
+              }
+              if (code === "declined") return;
+              toast("Couldn't save the backup — copy the text instead.");
+            }).then(function () { saveBtn.disabled = false; });
+          });
+        }
         m.querySelector("#ex-copy").addEventListener("click", function () {
           var t = m.querySelector("#ex-t");
           t.select();
@@ -1776,19 +2783,38 @@
      render + routing
      ========================================================= */
   function updateBadges() {
+    document.getElementById("c-ideas").textContent = DB.ideas.length;
     document.getElementById("c-recipes").textContent = DB.recipes.length;
     document.getElementById("c-plan").textContent = DB.plan.filter(function (e) {
       return e.date >= ui.week && e.date <= addDays(ui.week, 6);
     }).length;
     document.getElementById("c-list").textContent = listCounts().left;
+    document.getElementById("c-kitchen").textContent = DB.inventory.length;
+  }
+
+  /* The header button follows whatever you're looking at. */
+  var PRIMARY = {
+    ideas: "Add inspiration",
+    recipes: "New recipe",
+    kitchen: "Add item"
+  };
+
+  function updatePrimary() {
+    var btn = document.getElementById("btn-new");
+    var label = PRIMARY[ui.view];
+    btn.hidden = !label;
+    if (label) btn.textContent = label;
   }
 
   function render() {
     updateBadges();
+    updatePrimary();
 
+    if (ui.view === "ideas") renderIdeas();
     if (ui.view === "recipes") renderRecipes();
     if (ui.view === "plan") renderPlan();
     if (ui.view === "list") renderList();
+    if (ui.view === "kitchen") renderKitchen();
   }
 
   function setView(v) {
@@ -1804,17 +2830,112 @@
   }
 
   /* =========================================================
+     taking screenshots in
+     ========================================================= */
+  function intake(files) {
+    if (!files || !files.length) return;
+    storeImages(files).then(function (refs) {
+      if (!refs.length) {
+        toast("No images in that — try a PNG or JPEG.");
+        return;
+      }
+      if (editorImages && editorRedrawShots) {
+        /* The inspiration editor is open — add to what's being edited. */
+        refs.forEach(function (r) { editorImages.push(r); });
+        editorRedrawShots();
+        toast(refs.length + (refs.length === 1 ? " screenshot added." : " screenshots added."));
+        return;
+      }
+      closeModal();
+      editIdea(null, refs);
+      toast(refs.length === 1 ? "Screenshot saved — give it a title." : refs.length + " screenshots saved — give them a title.");
+    });
+  }
+
+  function filesFromEvent(ev) {
+    var dt = ev.clipboardData || ev.dataTransfer;
+    if (!dt) return [];
+    if (dt.files && dt.files.length) return dt.files;
+    var out = [];
+    for (var i = 0; dt.items && i < dt.items.length; i++) {
+      if (dt.items[i].kind === "file") {
+        var f = dt.items[i].getAsFile();
+        if (f) out.push(f);
+      }
+    }
+    return out;
+  }
+
+  /* =========================================================
      events
      ========================================================= */
   document.querySelectorAll(".tab").forEach(function (t) {
     t.addEventListener("click", function () { setView(t.dataset.view); });
   });
 
-  document.getElementById("btn-new").addEventListener("click", function () { editRecipe(null); });
+  document.getElementById("btn-new").addEventListener("click", function () {
+    if (ui.view === "ideas") { editIdea(null); return; }
+    if (ui.view === "kitchen") {
+      var f = document.getElementById("in-fridge");
+      if (f) { f.focus(); f.scrollIntoView({ block: "center", behavior: "smooth" }); }
+      return;
+    }
+    editRecipe(null);
+  });
 
   document.getElementById("q").addEventListener("input", function (e) {
     ui.q = e.target.value;
     renderRecipes();
+  });
+
+  document.getElementById("iq").addEventListener("input", function (e) {
+    ui.ideaQ = e.target.value;
+    renderIdeas();
+  });
+
+  document.getElementById("intake-pick").addEventListener("click", function () {
+    document.getElementById("intake-file").click();
+  });
+  document.getElementById("intake-file").addEventListener("change", function (ev) {
+    intake(ev.target.files);
+    ev.target.value = "";
+  });
+  document.getElementById("intake-note").addEventListener("click", function () { editIdea(null); });
+
+  /* Paste a screenshot straight in — the phone-to-desktop path. */
+  document.addEventListener("paste", function (ev) {
+    if (/^(input|textarea)$/i.test((ev.target.tagName || "")) && !editorImages) return;
+    var files = filesFromEvent(ev);
+    if (!files.length) return;
+    if (ui.view !== "ideas" && !editorImages) return;
+    ev.preventDefault();
+    intake(files);
+  });
+
+  (function () {
+    var zone = document.getElementById("intake");
+    ["dragenter", "dragover"].forEach(function (t) {
+      zone.addEventListener(t, function (ev) {
+        if (DRAG) return;
+        ev.preventDefault();
+        zone.classList.add("is-over");
+      });
+    });
+    zone.addEventListener("dragleave", function (ev) {
+      if (!zone.contains(ev.relatedTarget)) zone.classList.remove("is-over");
+    });
+    zone.addEventListener("drop", function (ev) {
+      if (DRAG) return;
+      ev.preventDefault();
+      zone.classList.remove("is-over");
+      intake(filesFromEvent(ev));
+    });
+  })();
+
+  document.getElementById("lightbox").addEventListener("click", function () {
+    var lb = document.getElementById("lightbox");
+    lb.hidden = true;
+    lb.innerHTML = "";
   });
 
   document.getElementById("dq").addEventListener("input", function (e) {
@@ -1870,6 +2991,7 @@
     }
     DB = seed();
     save();
+    gcImages();
     ui.week = mondayOf(today());
     e.target.textContent = "Reset to sample data";
     resetArmed = false;
@@ -1899,14 +3021,88 @@
 
     if (t.id === "empty-new") { editRecipe(null); return; }
 
+    var itag = t.closest("[data-idea-tag]");
+    if (itag) {
+      ui.ideaTag = ui.ideaTag === itag.dataset.ideaTag ? null : itag.dataset.ideaTag;
+      renderIdeas();
+      return;
+    }
+
+    var zoom = t.closest("[data-zoom]");
+    if (zoom) {
+      var lb = document.getElementById("lightbox");
+      lb.innerHTML = '<img src="' + imgURL(zoom.dataset.zoom, "full") + '" alt="Saved screenshot">';
+      lb.hidden = false;
+      return;
+    }
+
     var open = t.closest("[data-open]");
     if (open) { showRecipe(open.dataset.open); return; }
+
+    var oi = t.closest("[data-idea]");
+    if (oi) { showIdea(oi.dataset.idea); return; }
+
+    var ei = t.closest("[data-edit-idea]");
+    if (ei) { var eiid = ei.dataset.editIdea; closeModal(); editIdea(eiid); return; }
+
+    var pi = t.closest("[data-plan-idea]");
+    if (pi) { var piid = pi.dataset.planIdea; closeModal(); addToWeek("idea", piid); return; }
+
+    var pr = t.closest("[data-promote]");
+    if (pr) { promoteIdea(pr.dataset.promote); return; }
+
+    var di2 = t.closest("[data-del-idea]");
+    if (di2) {
+      var diid = di2.dataset.delIdea;
+      if (ui.confirmDelete !== diid) {
+        ui.confirmDelete = diid;
+        di2.textContent = "Tap again to delete";
+        return;
+      }
+      DB.ideas = DB.ideas.filter(function (x) { return x.id !== diid; });
+      DB.plan = DB.plan.filter(function (e) { return !(e.kind === "idea" && e.refId === diid); });
+      save();
+      gcImages();
+      closeModal();
+      render();
+      toast("Deleted.");
+      return;
+    }
+
+    var inv = t.closest("[data-inv]");
+    if (inv) { editInvItem(inv.dataset.inv); return; }
+
+    var addInv = t.closest("[data-add-inv]");
+    if (addInv) {
+      var loc = addInv.dataset.addInv;
+      var nameEl2 = document.querySelector('[data-add-name="' + loc + '"]');
+      var nm = nameEl2.value.trim();
+      if (!nm) { nameEl2.focus(); return; }
+      var qEl = document.querySelector('[data-add-qty="' + loc + '"]');
+      var rawQ2 = qEl.value.trim();
+      var q2 = rawQ2 === "" ? null : Number(rawQ2);
+      addToInventory(nm, (q2 == null || !isFinite(q2)) ? null : q2,
+        document.querySelector('[data-add-unit="' + loc + '"]').value, loc, null);
+      save();
+      render();
+      var again = document.querySelector('[data-add-name="' + loc + '"]');
+      if (again) again.focus();
+      return;
+    }
+
+    if (t.id === "toggle-have") {
+      ui.hideHave = !ui.hideHave;
+      renderList();
+      return;
+    }
+
+    if (t.id === "stow-ticked") { stowTicked(); return; }
 
     var ed = t.closest("[data-edit]");
     if (ed) { var eid = ed.dataset.edit; closeModal(); editRecipe(eid); return; }
 
     var aw = t.closest("[data-add-week]");
-    if (aw) { var aid = aw.dataset.addWeek; closeModal(); addToWeek(aid); return; }
+    if (aw) { var aid = aw.dataset.addWeek; closeModal(); addToWeek("recipe", aid); return; }
 
     var del = t.closest("[data-del]");
     if (del) {
@@ -2012,20 +3208,36 @@
   });
 
   document.addEventListener("keydown", function (ev) {
-    if (ev.key === "Escape" && modalOpen()) { closeModal(); return; }
-    if (ev.key === "Enter" && ev.target && ev.target.id === "add-n") {
+    if (ev.key === "Escape") {
+      var lb = document.getElementById("lightbox");
+      if (!lb.hidden) { lb.hidden = true; lb.innerHTML = ""; return; }
+      if (modalOpen()) { closeModal(); return; }
+    }
+    if (ev.key !== "Enter" || !ev.target) return;
+
+    if (ev.target.id === "add-n") {
       var go = document.getElementById("add-go");
       if (go) go.click();
+      return;
+    }
+    var loc = ev.target.dataset && (ev.target.dataset.addName || ev.target.dataset.addQty);
+    if (loc) {
+      var btn = document.querySelector('[data-add-inv="' + loc + '"]');
+      if (btn) btn.click();
     }
   });
 
   /* ---- drag & drop ---- */
   document.addEventListener("dragstart", function (ev) {
     var pill = ev.target.closest("[data-recipe]");
+    var ideaPill = ev.target.closest("[data-idea-drag]");
     var meal = ev.target.closest("[data-entry]");
     if (pill) {
       DRAG = { kind: "recipe", id: pill.dataset.recipe };
       pill.classList.add("is-dragging");
+    } else if (ideaPill) {
+      DRAG = { kind: "idea", id: ideaPill.dataset.ideaDrag };
+      ideaPill.classList.add("is-dragging");
     } else if (meal) {
       DRAG = { kind: "move", id: meal.dataset.entry };
       meal.classList.add("is-dragging");
@@ -2064,8 +3276,8 @@
 
     var date = zone.dataset.date, slot = zone.dataset.slot;
 
-    if (DRAG.kind === "recipe") {
-      assign(DRAG.id, date, slot);
+    if (DRAG.kind === "recipe" || DRAG.kind === "idea") {
+      assign(DRAG.kind, DRAG.id, date, slot);
     } else {
       var entry = DB.plan.filter(function (e) { return e.id === DRAG.id; })[0];
       if (entry && (entry.date !== date || entry.slot !== slot)) {
@@ -2087,7 +3299,15 @@
   document.getElementById("gen-start").value = mondayOf(today());
   document.getElementById("gen-end").value = addDays(mondayOf(today()), 6);
 
-  setView("recipes");
+  (function () {
+    var mac = /Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || "");
+    document.querySelectorAll(".intake kbd").forEach(function (k) { k.textContent = mac ? "⌘V" : "Ctrl+V"; });
+  })();
+
+  /* Pixels come out of IndexedDB before the first paint so cards aren't blank. */
+  IMG.ready().then(function () {
+    setView(ui.view);
+  });
 })();
 </script>
 
